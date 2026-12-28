@@ -1,1 +1,1 @@
-process.stdout.write(require('fs').readFileSync(0).map(x=>x^((x-65&223)<26)*32))
+const fs=require('fs');const inDir=process.env.MAKEFUN_INPUT_DIR||'/input';const outDir=process.env.MAKEFUN_OUTPUT_DIR||'/output';const f=fs.readdirSync(inDir).find(x=>x.endsWith('.in'));fs.writeFileSync(outDir+'/'+f.replace(/\.in$/,'.out'),fs.readFileSync(inDir+'/'+f).map(x=>x^((x-65&223)<26)*32));
